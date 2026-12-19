@@ -557,6 +557,11 @@ Enhancing reasoning ability by improving LLM performance on QA tasks through Sel
 
 #### Multi-Agent Collaboration
 
+- **NeuroMAS: Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning**  
+  UGA, STAI-X, 2026
+  [[Paper](https://arxiv.org/abs/2605.16757)]
+  [[Code](https://github.com/haoranlustat/NeuroMAS)]
+
 - **The Consensus Game: Language Model Generation via Equilibrium Search**  
   MIT, ICLR, 2024
   [[Paper](https://openreview.net/forum?id=n9xeGcI4Yg)]

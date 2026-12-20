@@ -1,0 +1,65 @@
+== Numbers quoted in the paper (computed exactly from the per-question answers, rounded half up) ==
+T1  settings with a_resp < a_dec: 10/12; interval excludes zero: 8/12; drops in those settings: 0.11–0.37
+    Counting  interval excludes zero in 4/4; range of Delta +0.11 to +0.37
+    GSM8K     interval excludes zero in 0/4; range of Delta -0.01 to +0.04
+    MMLU-Math interval excludes zero in 4/4; range of Delta +0.21 to +0.34
+T2  decoding configurations [all ten]: interval excludes zero in 8/12, Delta > 0 in 10/12
+T2  decoding configurations [the eight stochastic]: interval excludes zero in 8/12, Delta > 0 in 9/12
+T2  decoding configurations [the nine with T<=1.0]: interval excludes zero in 8/12, Delta > 0 in 11/12
+T2  decoding configurations [the seven stochastic with T<=1.0]: interval excludes zero in 8/12, Delta > 0 in 10/12
+T11 drop in a_dec when the two deterministic configurations are removed: 0.005–0.041; questions on which greedy and beam search give different legal answers: 40/480
+T3  GSM8K accuracy, vote: decoding 0.14–0.38, response 0.68–0.78; single: decoding 0.09–0.32, response 0.53–0.70
+T15 settings in which the response-layer vote is more accurate than the decoding-layer vote: 10/12; of these, with lower response-layer agreement (Delta > 0): 8; among the eight settings with a significant drop: 6
+    the others: Qwen2.5-1.5B/Counting (dec 0.28, resp 0.26), Qwen2.5-1.5B/MMLU-Math (dec 0.33, resp 0.20)
+T4  AUROC range 0.61–0.92; above 0.5 in 12/12; bootstrap lower bound above 0.5 in 9/12
+    Counting  AUROC 0.64–0.83; lower bound above 0.5 in 3/4
+    GSM8K     AUROC 0.88–0.92; lower bound above 0.5 in 4/4
+    MMLU-Math AUROC 0.61–0.73; lower bound above 0.5 in 2/4
+    marks in Table A.1: AUROC stars 9; majority-vote daggers 3 (Qwen2.5-1.5B/GSM8K lower bound +0.05, Qwen3-4B/Counting lower bound +0.05, Mistral-7B/GSM8K lower bound +0.07)
+    settings whose interval includes 0.5: Qwen2.5-1.5B/Counting [0.41, 0.84], Qwen3-4B/MMLU-Math [0.41, 0.81], Mistral-7B/MMLU-Math [0.43, 0.78]
+    settings with fewer than 40 questions in the AUROC: Mistral-7B/MMLU-Math 38
+T5  vote minus single at the response layer, per setting, with [interval]; guess = accuracy of the constant guess
+    Qwen2.5-1.5B/Counting  single 0.28 vote 0.26 diff -0.02 [-0.09, +0.06] | guess 0.35 | single not above the constant guess
+    Qwen2.5-1.5B/GSM8K     single 0.66 vote 0.78 diff +0.11 [+0.05, +0.18] | guess 0.20 | single above the constant guess
+    Qwen2.5-1.5B/MMLU-Math single 0.26 vote 0.20 diff -0.06 [-0.12, +0.01] | guess 0.30 | single not above the constant guess
+    Qwen3-4B/Counting      single 0.75 vote 0.86 diff +0.11 [+0.05, +0.18] | guess 0.35 | single above the constant guess
+    Qwen3-4B/GSM8K         single 0.67 vote 0.69 diff +0.02 [-0.03, +0.07] | guess 0.20 | single above the constant guess
+    Qwen3-4B/MMLU-Math     single 0.31 vote 0.30 diff -0.01 [-0.07, +0.05] | guess 0.30 | single above the constant guess
+    Qwen2.5-7B/Counting    single 0.60 vote 0.66 diff +0.07 [+0.00, +0.13] | guess 0.35 | single above the constant guess
+    Qwen2.5-7B/GSM8K       single 0.70 vote 0.75 diff +0.05 [+0.00, +0.10] | guess 0.20 | single above the constant guess
+    Qwen2.5-7B/MMLU-Math   single 0.47 vote 0.51 diff +0.04 [-0.03, +0.12] | guess 0.30 | single above the constant guess
+    Mistral-7B/Counting    single 0.42 vote 0.43 diff +0.01 [-0.07, +0.08] | guess 0.35 | single above the constant guess
+    Mistral-7B/GSM8K       single 0.53 vote 0.68 diff +0.15 [+0.07, +0.23] | guess 0.20 | single above the constant guess
+    Mistral-7B/MMLU-Math   single 0.26 vote 0.27 diff +0.01 [-0.07, +0.09] | guess 0.30 | single not above the constant guess
+    settings with single above the constant guess: 9; vote >= single in 8 (> in 8), interval excludes zero in 4, range of the difference -0.01 to +0.15
+    of the 8 settings in which the vote is more accurate: lower bound of the interval (two decimals) above 0.00 in 3 (0.05–0.07), equal to 0.00 in 2
+    the other 3: vote >= single in 1, range of the difference -0.06 to +0.01, interval excludes zero in 0
+    all twelve: vote >= single in 9
+T6  Counting  questions on which all ten samples are legal and identical: 38, of which wrong: 2
+T6  GSM8K     questions on which all ten samples are legal and identical: 55, of which wrong: 0
+T6  MMLU-Math questions on which all ten samples are legal and identical: 24, of which wrong: 10
+    total 117 questions, wrong 12 (accuracy 0.90)
+T16 MMLU, response layer: vote 0.20, 0.30, 0.51, 0.27, single 0.26, 0.31, 0.47, 0.26; constant guess 0.30; models whose vote is not above the constant guess: 3/4
+T7  DLA agreement: first block 0.08–0.32, last block 0.09–0.37; all probed blocks 0.05–0.37; vote accuracy at the last block 0.01–0.27
+    DLA setting-by-block cells below the chance level: 49/96; more than 0.05 above it: 15
+    DLA, all probed blocks, tasks with 10 options: 0.05–0.23 (chance level 0.10)
+    DLA, all probed blocks, tasks with 4 options: 0.19–0.37 (chance level 0.25)
+    DLA, largest distance from the chance level: 0.13; setting-by-block cells with the interval wholly below chance 37/96, wholly above 34
+    DLA first to last block: mean +0.03, largest rise +0.12; at two decimals higher 8 / equal 1 / lower 3; exactly lower 4
+    DLA below decoding (first / last block): 12/12, 12/12; vote accuracy at the last block not above the constant guess: 12/12
+T8  isolation agreement: first block 0.27–0.81, last block 0.95–1.00; last block above decoding in 12/12; vote accuracy at the last block 0.05–0.46
+    settings in which isolation agreement peaks before the last block: 5/12
+T9  isolation per-head constancy: first block 0.59–0.88 (>=0.90 in 0 settings), last block 0.20–0.82 (>=0.90 in 0)
+    isolation first block, share of questions on which one and the same answer is the most frequent or tied for it: =1.00 in 3 settings, >=0.90 in 8
+T9  DLA per-head constancy: first block 0.68–0.99 (>=0.90 in 4 settings), last block 0.46–0.90 (>=0.90 in 0)
+    DLA first block, share of questions on which one and the same answer is the most frequent or tied for it: =1.00 in 7 settings, >=0.90 in 8
+    accuracy of the constant guess: Counting 0.35, GSM8K 0.20, MMLU-Math 0.30
+T10 coverage (questions with at least two legal samples): response minimum 0.950; decoding =1.00 in 6 settings, minimum 0.700; decoding per setting: 1.000, 0.700, 0.900, 1.000, 1.000, 0.825, 1.000, 0.875, 1.000, 1.000, 0.975, 0.975
+T13 mean rise from first to last block: isolation, pairwise agreement +0.48 / modal share +0.33; DLA, pairwise agreement +0.03 / modal share +0.03
+T14 response-layer answers outside the legal set under unconstrained extraction:
+    Counting  outside the set 0.000–0.011; no number extracted 0.000–0.000; questions per setting [35]
+    Counting  outside the set when answers are read as numbers (00 counts as 0): 0.000–0.011
+    GSM8K     outside the set 0.143–0.288; no number extracted 0.000–0.000; questions per setting [40]
+    GSM8K     outside the set when answers are read as numbers (00 counts as 0): 0.135–0.225
+    MMLU-Math outside the set 0.310–0.525; no number extracted 0.000–0.020; questions per setting [40]
+    MMLU-Math outside the set when answers are read as numbers (00 counts as 0): 0.305–0.525

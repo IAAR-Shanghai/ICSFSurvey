@@ -65,9 +65,10 @@ Welcome to the GitHub repository for our survey paper titled *"Internal Consiste
 
 ![](./assets/poster.png)
 
-This repository includes three key resources:
+This repository includes four key resources:
 - [expt-consistency-types](./expt-consistency-types/): Code and results for measuring consistency at different levels.
 - [expt-gpt4o-responses](./expt-gpt4o-responses/): Results from five different GPT-4o responses to the same query.
+- [expt-consistency-replication](./expt-consistency-replication/): Code, per-question answers and analysis scripts for the replication of the consistency profile across four models and three tasks.
 - [Paper List](./README.md#-paper-list): A comprehensive list of references related to our survey.
 
 <details><summary>Click Me to Show the Table of Contents</summary>

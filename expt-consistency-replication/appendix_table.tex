@@ -1,0 +1,71 @@
+\begin{table*}[t!]
+\caption{Decoding- and response-layer agreement, accuracy and their relation across four models and three tasks (40 questions per setting).}
+\label{tab:hourglass_full}
+\centering
+\begin{threeparttable}
+\scriptsize\centering
+\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llrrrrrcrrrr@{}}
+\toprule
+& & & & \multicolumn{4}{c}{\textbf{Agreement}} & \multicolumn{3}{c}{\textbf{Accuracy}} & \\
+\cmidrule(lr){5-8}\cmidrule(lr){9-11}
+\textbf{Model} & \textbf{Task} & chance & cov. & $a_{\text{dec}}$ & $a_{\text{resp}}$ & $\Delta$ & 95\% CI & dec., vote & resp., single & resp., vote & AUROC \\
+\midrule
+Qwen2.5-1.5B & Counting & 0.10 & 1.00 & 0.76 & 0.39 & +0.37$^{*}$ & $[+0.29, +0.44]$ & 0.28 & 0.28 & 0.26 & 0.64 \\
+ & GSM8K & 0.10 & 0.70 & 0.61 & 0.62 & $-$0.01 & $[-0.22, +0.19]$ & 0.14 & 0.66 & 0.78$^{\dagger}$ & 0.90$^{*}$ \\
+ & MMLU-Math & 0.25 & 0.90 & 0.81 & 0.49 & +0.33$^{*}$ & $[+0.23, +0.43]$ & 0.33 & 0.26 & 0.20 & 0.73$^{*}$ \\
+\addlinespace[3pt]
+Qwen3-4B & Counting & 0.10 & 1.00 & 0.92 & 0.69 & +0.22$^{*}$ & $[+0.13, +0.32]$ & 0.50 & 0.75 & 0.86$^{\dagger}$ & 0.83$^{*}$ \\
+ & GSM8K & 0.10 & 1.00 & 0.76 & 0.72 & +0.04 & $[-0.07, +0.17]$ & 0.18 & 0.67 & 0.69 & 0.91$^{*}$ \\
+ & MMLU-Math & 0.25 & 0.83 & 0.89 & 0.65 & +0.22$^{*}$ & $[+0.11, +0.32]$ & 0.28 & 0.31 & 0.30 & 0.61 \\
+\addlinespace[3pt]
+Qwen2.5-7B & Counting & 0.10 & 1.00 & 0.84 & 0.57 & +0.27$^{*}$ & $[+0.17, +0.37]$ & 0.30 & 0.60 & 0.66 & 0.82$^{*}$ \\
+ & GSM8K & 0.10 & 0.88 & 0.73 & 0.72 & +0.01 & $[-0.11, +0.13]$ & 0.38 & 0.70 & 0.75 & 0.92$^{*}$ \\
+ & MMLU-Math & 0.25 & 1.00 & 0.92 & 0.58 & +0.34$^{*}$ & $[+0.24, +0.43]$ & 0.44 & 0.47 & 0.51 & 0.71$^{*}$ \\
+\addlinespace[3pt]
+Mistral-7B & Counting & 0.10 & 1.00 & 0.69 & 0.57 & +0.11$^{*}$ & $[+0.04, +0.19]$ & 0.38 & 0.42 & 0.43 & 0.72$^{*}$ \\
+ & GSM8K & 0.10 & 0.98 & 0.44 & 0.45 & $-$0.01 & $[-0.12, +0.09]$ & 0.21 & 0.53 & 0.68$^{\dagger}$ & 0.88$^{*}$ \\
+ & MMLU-Math & 0.25 & 0.98 & 0.67 & 0.47 & +0.21$^{*}$ & $[+0.12, +0.31]$ & 0.23 & 0.26 & 0.27 & 0.61 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item $a$ is the agreement of Eq.~\ref{eq:pairwise_agreement} and \textit{cov.} the decoding-layer coverage. $\Delta$ is the mean of $a_{\text{dec}} - a_{\text{resp}}$ over the questions covered at both layers; it can differ from the difference of the two columns through rounding and, where coverage is below 1, through the questions left out. \textit{vote} and \textit{single} are the accuracy of the majority answer and of one sample; AUROC is that of response-layer agreement as a predictor of a correct majority answer. $^{*}$ marks a 95\% bootstrap interval that excludes zero ($\Delta$) or $0.5$ (AUROC); $^{\dagger}$ marks a majority-vote accuracy whose gain over a single sample has an interval with a lower bound above $0.00$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}
+
+\begin{table*}[t!]
+\caption{Latent-layer readings of the two probes for the settings of Table~\ref{tab:hourglass_full}.}
+\label{tab:hourglass_latent}
+\centering
+\begin{threeparttable}
+\scriptsize\centering
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llrrllrllr@{}}
+\toprule
+& & & & \multicolumn{3}{c}{\textbf{Direct logit attribution}} & \multicolumn{3}{c}{\textbf{Single-head isolation}} \\
+\cmidrule(lr){5-7}\cmidrule(l){8-10}
+\textbf{Model} & \textbf{Task} & chance & guess & $a$, first & $a$, last & acc., last & $a$, first & $a$, last & acc., last \\
+\midrule
+Qwen2.5-1.5B & Counting & 0.10 & 0.35 & 0.12\,[0.11, 0.13] & 0.17\,[0.15, 0.18] & 0.23 & 0.37\,[0.33, 0.41] & 0.99\,[0.98, 1.00] & 0.25 \\
+ & GSM8K & 0.10 & 0.20 & 0.16\,[0.15, 0.16] & 0.12\,[0.10, 0.14] & 0.08 & 0.36\,[0.32, 0.39] & 0.95\,[0.92, 0.99] & 0.10 \\
+ & MMLU-Math & 0.25 & 0.30 & 0.26\,[0.26, 0.27] & 0.29\,[0.26, 0.32] & 0.17 & 0.58\,[0.53, 0.63] & 0.96\,[0.92, 0.99] & 0.28 \\
+\addlinespace[3pt]
+Qwen3-4B & Counting & 0.10 & 0.35 & 0.09\,[0.08, 0.09] & 0.18\,[0.16, 0.19] & 0.23 & 0.47\,[0.43, 0.51] & 0.98\,[0.94, 1.00] & 0.46 \\
+ & GSM8K & 0.10 & 0.20 & 0.11\,[0.10, 0.12] & 0.23\,[0.21, 0.25] & 0.01 & 0.64\,[0.58, 0.72] & 0.99\,[0.96, 1.00] & 0.08 \\
+ & MMLU-Math & 0.25 & 0.30 & 0.32\,[0.31, 0.33] & 0.37\,[0.35, 0.38] & 0.16 & 0.53\,[0.45, 0.61] & 0.96\,[0.92, 0.99] & 0.38 \\
+\addlinespace[3pt]
+Qwen2.5-7B & Counting & 0.10 & 0.35 & 0.11\,[0.10, 0.11] & 0.10\,[0.09, 0.12] & 0.21 & 0.27\,[0.25, 0.28] & 0.99\,[0.96, 1.00] & 0.33 \\
+ & GSM8K & 0.10 & 0.20 & 0.12\,[0.11, 0.13] & 0.11\,[0.09, 0.13] & 0.12 & 0.30\,[0.27, 0.32] & 1.00\,[0.99, 1.00] & 0.28 \\
+ & MMLU-Math & 0.25 & 0.30 & 0.21\,[0.21, 0.22] & 0.23\,[0.22, 0.24] & 0.27 & 0.31\,[0.28, 0.33] & 0.98\,[0.96, 1.00] & 0.40 \\
+\addlinespace[3pt]
+Mistral-7B & Counting & 0.10 & 0.35 & 0.08\,[0.07, 0.09] & 0.09\,[0.09, 0.10] & 0.11 & 0.81\,[0.75, 0.86] & 0.99\,[0.97, 1.00] & 0.33 \\
+ & GSM8K & 0.10 & 0.20 & 0.11\,[0.10, 0.12] & 0.11\,[0.10, 0.12] & 0.04 & 0.71\,[0.63, 0.79] & 0.99\,[0.96, 1.00] & 0.05 \\
+ & MMLU-Math & 0.25 & 0.30 & 0.22\,[0.21, 0.23] & 0.27\,[0.25, 0.29] & 0.20 & 0.64\,[0.57, 0.71] & 1.00\,[0.99, 1.00] & 0.30 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{first} and \textit{last} are the shallowest and deepest probed block; brackets give 95\% bootstrap intervals. \textit{guess} is the accuracy of always giving the most common gold answer and \textit{acc.} that of the majority answer.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}

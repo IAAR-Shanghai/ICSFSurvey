@@ -207,6 +207,8 @@ for m in MODELS:
                 st["%s_%s_s" % (tag, pos)] = Fr(cnt.most_common(1)[0][1], len(R))
             st["%s_acc_last" % tag] = mean_int([vote_w(r[probe][l]["samples"], r["gold"]) for r in R])
             st["%s_all" % tag] = [mean_int([pair(r[probe][ly]["samples"]) for r in R]) for ly in LY]
+            st["%s_all_ci" % tag] = [boot_int([x for x in (pair(r[probe][ly]["samples"]) for r in R) if x is not None])
+                                     for ly in LY]
             for layer, pos in ((f, "first"), (l, "last")):
                 per_head = []
                 for j in range(len(R[0][probe][layer]["samples"])):
@@ -261,7 +263,7 @@ tex = r"""\begin{table*}[t!]
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item $a$ is the agreement of Eq.~\ref{eq:pairwise_agreement} and \textit{cov.} the decoding-layer coverage. $\Delta$ is the mean of $a_{\text{dec}} - a_{\text{resp}}$ over the questions covered at both layers, so it can differ from the difference of the two columns where coverage is below 1; $^{*}$ marks an interval that excludes zero. \textit{vote} and \textit{single} are the accuracy of the majority answer and of one sample; AUROC is that of response-layer agreement as a predictor of a correct majority answer.
+\item $a$ is the agreement of Eq.~\ref{eq:pairwise_agreement} and \textit{cov.} the decoding-layer coverage. $\Delta$ is the mean of $a_{\text{dec}} - a_{\text{resp}}$ over the questions covered at both layers; it can differ from the difference of the two columns through rounding and, where coverage is below 1, through the questions left out. $^{*}$ marks an interval that excludes zero. \textit{vote} and \textit{single} are the accuracy of the majority answer and of one sample; AUROC is that of response-layer agreement as a predictor of a correct majority answer.
 \end{tablenotes}
 \end{threeparttable}
 \end{table*}
@@ -333,6 +335,11 @@ P("    settings with single above the constant guess: %d; vote >= single in %d (
     len(inscope), sum(1 for k in inscope if ST[k]["vote_minus_single"][0] >= 0), sum(1 for k in inscope if ST[k]["vote_minus_single"][0] > 0),
     sum(1 for k in inscope if ST[k]["vote_minus_single"][1] > 0),
     qs(min(ST[k]["vote_minus_single"][0] for k in inscope)), qs(max(ST[k]["vote_minus_single"][0] for k in inscope))))
+pos = [k for k in inscope if ST[k]["vote_minus_single"][0] > 0]
+clear = [k for k in pos if ST[k]["vote_minus_single"][1] > 0 and q(ST[k]["vote_minus_single"][1]) != "0.00"]
+P("    of the %d settings in which the vote is more accurate: lower bound of the interval (two decimals) above 0.00 in %d (%s), equal to 0.00 in %d" % (
+    len(pos), len(clear), rng([ST[k]["vote_minus_single"][1] for k in clear]),
+    sum(1 for k in pos if q(ST[k]["vote_minus_single"][1]) == "0.00")))
 out = [k for k in KEYS if k not in inscope]
 P("    the other %d: vote >= single in %d, range of the difference %s to %s, interval excludes zero in %d" % (
     len(out), sum(1 for k in out if ST[k]["vote_minus_single"][0] >= 0),
@@ -354,6 +361,13 @@ P("T7  DLA agreement: first block %s, last block %s; all probed blocks %s; vote 
 P("    DLA setting-by-block cells below the chance level: %d/%d; more than 0.05 above it: %d" % (
     sum(1 for s in allst for x in s["dla_all"] if x < s["chance"]), sum(len(s["dla_all"]) for s in allst),
     sum(1 for s in allst for x in s["dla_all"] if x > s["chance"] + Fr(1, 20))))
+for k_, ts in ((10, ("counting", "gsm8k")), (4, ("mmlu_math", ))):
+    P("    DLA, all probed blocks, tasks with %d options: %s (chance level %s)" % (
+        k_, rng([x for m in MODELS for t in ts for x in ST[(m, t)]["dla_all"]]), q(Fr(1, k_))))
+P("    DLA, largest distance from the chance level: %s; setting-by-block cells with the interval wholly below chance %d/%d, wholly above %d" % (
+    q(max(abs(x - s["chance"]) for s in allst for x in s["dla_all"])),
+    sum(1 for s in allst for c in s["dla_all_ci"] if c[1] < s["chance"]), sum(len(s["dla_all"]) for s in allst),
+    sum(1 for s in allst for c in s["dla_all_ci"] if c[0] > s["chance"])))
 P("    DLA first to last block: mean %s, largest rise %s; at two decimals higher %d / equal %d / lower %d; exactly lower %d" % (
     qs(sum(s["dla_last"][0] - s["dla_first"][0] for s in allst) / 12), qs(max(s["dla_last"][0] - s["dla_first"][0] for s in allst)),
     sum(1 for s in allst if q(s["dla_last"][0]) > q(s["dla_first"][0])), sum(1 for s in allst if q(s["dla_last"][0]) == q(s["dla_first"][0])),
@@ -389,5 +403,7 @@ for t, legal in (("counting", set("0123456789")), ("gsm8k", set("0123456789")), 
     for m in MODELS:
         xs = [x for r in V2[(m, t)]["records"] for x in r["response_samples"]]
         sh.append((Fr(sum(1 for x in xs if x is not None and str(x) not in legal), len(xs)),
-                   Fr(sum(1 for x in xs if x is None), len(xs)), len(V2[(m, t)]["records"])))
-    P("    %-9s outside the set %s; no number extracted %s; questions per setting %s" % (TNAME[t], rng([a for a, _, _ in sh], 3), rng([b for _, b, _ in sh], 3), sorted(set(c for _, _, c in sh))))
+                   Fr(sum(1 for x in xs if x is None), len(xs)), len(V2[(m, t)]["records"]),
+                   Fr(sum(1 for x in xs if x is not None and str(int(str(x))) not in legal), len(xs))))
+    P("    %-9s outside the set %s; no number extracted %s; questions per setting %s" % (TNAME[t], rng([a for a, _, _, _ in sh], 3), rng([b for _, b, _, _ in sh], 3), sorted(set(c for _, _, c, _ in sh))))
+    P("    %-9s outside the set when answers are read as numbers (00 counts as 0): %s" % (TNAME[t], rng([d for _, _, _, d in sh], 3)))

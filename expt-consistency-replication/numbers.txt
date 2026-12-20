@@ -31,6 +31,7 @@ T5  vote minus single at the response layer, per setting, with [interval]; guess
     Mistral-7B/GSM8K       single 0.53 vote 0.68 diff +0.15 [+0.07, +0.23] | guess 0.20 | single above the constant guess
     Mistral-7B/MMLU-Math   single 0.26 vote 0.27 diff +0.01 [-0.07, +0.09] | guess 0.30 | single not above the constant guess
     settings with single above the constant guess: 9; vote >= single in 8 (> in 8), interval excludes zero in 4, range of the difference -0.01 to +0.15
+    of the 8 settings in which the vote is more accurate: lower bound of the interval (two decimals) above 0.00 in 3 (0.05–0.07), equal to 0.00 in 2
     the other 3: vote >= single in 1, range of the difference -0.06 to +0.01, interval excludes zero in 0
     all twelve: vote >= single in 9
 T6  Counting  questions on which all ten samples are legal and identical: 38, of which wrong: 2
@@ -40,6 +41,9 @@ T6  MMLU-Math questions on which all ten samples are legal and identical: 24, of
 T16 MMLU, response layer: vote 0.20, 0.30, 0.51, 0.27, single 0.26, 0.31, 0.47, 0.26; constant guess 0.30; models whose vote is not above the constant guess: 3/4
 T7  DLA agreement: first block 0.08–0.32, last block 0.09–0.37; all probed blocks 0.05–0.37; vote accuracy at the last block 0.01–0.27
     DLA setting-by-block cells below the chance level: 49/96; more than 0.05 above it: 15
+    DLA, all probed blocks, tasks with 10 options: 0.05–0.23 (chance level 0.10)
+    DLA, all probed blocks, tasks with 4 options: 0.19–0.37 (chance level 0.25)
+    DLA, largest distance from the chance level: 0.13; setting-by-block cells with the interval wholly below chance 37/96, wholly above 34
     DLA first to last block: mean +0.03, largest rise +0.12; at two decimals higher 8 / equal 1 / lower 3; exactly lower 4
     DLA below decoding (first / last block): 12/12, 12/12; vote accuracy at the last block not above the constant guess: 12/12
 T8  isolation agreement: first block 0.27–0.81, last block 0.95–1.00; last block above decoding in 12/12; vote accuracy at the last block 0.05–0.46
@@ -53,5 +57,8 @@ T10 coverage (questions with at least two legal samples): response minimum 0.950
 T13 mean rise from first to last block: isolation, pairwise agreement +0.48 / modal share +0.33; DLA, pairwise agreement +0.03 / modal share +0.03
 T14 response-layer answers outside the legal set under unconstrained extraction:
     Counting  outside the set 0.000–0.011; no number extracted 0.000–0.000; questions per setting [35]
+    Counting  outside the set when answers are read as numbers (00 counts as 0): 0.000–0.011
     GSM8K     outside the set 0.143–0.288; no number extracted 0.000–0.000; questions per setting [40]
+    GSM8K     outside the set when answers are read as numbers (00 counts as 0): 0.135–0.225
     MMLU-Math outside the set 0.310–0.525; no number extracted 0.000–0.020; questions per setting [40]
+    MMLU-Math outside the set when answers are read as numbers (00 counts as 0): 0.305–0.525

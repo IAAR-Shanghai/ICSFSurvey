@@ -29,7 +29,7 @@ Mistral-7B & Counting & 0.10 & 1.00 & 0.69 & 0.57 & +0.11$^{*}$ & $[+0.04, +0.19
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item $a$ is the agreement of Eq.~\ref{eq:pairwise_agreement} and \textit{cov.} the decoding-layer coverage. $\Delta$ is the mean of $a_{\text{dec}} - a_{\text{resp}}$ over the questions covered at both layers, so it can differ from the difference of the two columns where coverage is below 1; $^{*}$ marks an interval that excludes zero. \textit{vote} and \textit{single} are the accuracy of the majority answer and of one sample; AUROC is that of response-layer agreement as a predictor of a correct majority answer.
+\item $a$ is the agreement of Eq.~\ref{eq:pairwise_agreement} and \textit{cov.} the decoding-layer coverage. $\Delta$ is the mean of $a_{\text{dec}} - a_{\text{resp}}$ over the questions covered at both layers; it can differ from the difference of the two columns through rounding and, where coverage is below 1, through the questions left out. $^{*}$ marks an interval that excludes zero. \textit{vote} and \textit{single} are the accuracy of the majority answer and of one sample; AUROC is that of response-layer agreement as a predictor of a correct majority answer.
 \end{tablenotes}
 \end{threeparttable}
 \end{table*}

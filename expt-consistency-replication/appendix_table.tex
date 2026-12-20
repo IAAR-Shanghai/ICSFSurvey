@@ -12,24 +12,24 @@
 \textbf{Model} & \textbf{Task} & chance & cov. & $a_{\text{dec}}$ & $a_{\text{resp}}$ & $\Delta$ & 95\% CI & dec., vote & resp., single & resp., vote & AUROC \\
 \midrule
 Qwen2.5-1.5B & Counting & 0.10 & 1.00 & 0.76 & 0.39 & +0.37$^{*}$ & $[+0.29, +0.44]$ & 0.28 & 0.28 & 0.26 & 0.64 \\
- & GSM8K & 0.10 & 0.70 & 0.61 & 0.62 & $-$0.01 & $[-0.22, +0.19]$ & 0.14 & 0.66 & 0.78 & 0.90 \\
- & MMLU-Math & 0.25 & 0.90 & 0.81 & 0.49 & +0.33$^{*}$ & $[+0.23, +0.43]$ & 0.33 & 0.26 & 0.20 & 0.73 \\
+ & GSM8K & 0.10 & 0.70 & 0.61 & 0.62 & $-$0.01 & $[-0.22, +0.19]$ & 0.14 & 0.66 & 0.78$^{\dagger}$ & 0.90$^{*}$ \\
+ & MMLU-Math & 0.25 & 0.90 & 0.81 & 0.49 & +0.33$^{*}$ & $[+0.23, +0.43]$ & 0.33 & 0.26 & 0.20 & 0.73$^{*}$ \\
 \addlinespace[3pt]
-Qwen3-4B & Counting & 0.10 & 1.00 & 0.92 & 0.69 & +0.22$^{*}$ & $[+0.13, +0.32]$ & 0.50 & 0.75 & 0.86 & 0.83 \\
- & GSM8K & 0.10 & 1.00 & 0.76 & 0.72 & +0.04 & $[-0.07, +0.17]$ & 0.18 & 0.67 & 0.69 & 0.91 \\
+Qwen3-4B & Counting & 0.10 & 1.00 & 0.92 & 0.69 & +0.22$^{*}$ & $[+0.13, +0.32]$ & 0.50 & 0.75 & 0.86$^{\dagger}$ & 0.83$^{*}$ \\
+ & GSM8K & 0.10 & 1.00 & 0.76 & 0.72 & +0.04 & $[-0.07, +0.17]$ & 0.18 & 0.67 & 0.69 & 0.91$^{*}$ \\
  & MMLU-Math & 0.25 & 0.83 & 0.89 & 0.65 & +0.22$^{*}$ & $[+0.11, +0.32]$ & 0.28 & 0.31 & 0.30 & 0.61 \\
 \addlinespace[3pt]
-Qwen2.5-7B & Counting & 0.10 & 1.00 & 0.84 & 0.57 & +0.27$^{*}$ & $[+0.17, +0.37]$ & 0.30 & 0.60 & 0.66 & 0.82 \\
- & GSM8K & 0.10 & 0.88 & 0.73 & 0.72 & +0.01 & $[-0.11, +0.13]$ & 0.38 & 0.70 & 0.75 & 0.92 \\
- & MMLU-Math & 0.25 & 1.00 & 0.92 & 0.58 & +0.34$^{*}$ & $[+0.24, +0.43]$ & 0.44 & 0.47 & 0.51 & 0.71 \\
+Qwen2.5-7B & Counting & 0.10 & 1.00 & 0.84 & 0.57 & +0.27$^{*}$ & $[+0.17, +0.37]$ & 0.30 & 0.60 & 0.66 & 0.82$^{*}$ \\
+ & GSM8K & 0.10 & 0.88 & 0.73 & 0.72 & +0.01 & $[-0.11, +0.13]$ & 0.38 & 0.70 & 0.75 & 0.92$^{*}$ \\
+ & MMLU-Math & 0.25 & 1.00 & 0.92 & 0.58 & +0.34$^{*}$ & $[+0.24, +0.43]$ & 0.44 & 0.47 & 0.51 & 0.71$^{*}$ \\
 \addlinespace[3pt]
-Mistral-7B & Counting & 0.10 & 1.00 & 0.69 & 0.57 & +0.11$^{*}$ & $[+0.04, +0.19]$ & 0.38 & 0.42 & 0.43 & 0.72 \\
- & GSM8K & 0.10 & 0.98 & 0.44 & 0.45 & $-$0.01 & $[-0.12, +0.09]$ & 0.21 & 0.53 & 0.68 & 0.88 \\
+Mistral-7B & Counting & 0.10 & 1.00 & 0.69 & 0.57 & +0.11$^{*}$ & $[+0.04, +0.19]$ & 0.38 & 0.42 & 0.43 & 0.72$^{*}$ \\
+ & GSM8K & 0.10 & 0.98 & 0.44 & 0.45 & $-$0.01 & $[-0.12, +0.09]$ & 0.21 & 0.53 & 0.68$^{\dagger}$ & 0.88$^{*}$ \\
  & MMLU-Math & 0.25 & 0.98 & 0.67 & 0.47 & +0.21$^{*}$ & $[+0.12, +0.31]$ & 0.23 & 0.26 & 0.27 & 0.61 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item $a$ is the agreement of Eq.~\ref{eq:pairwise_agreement} and \textit{cov.} the decoding-layer coverage. $\Delta$ is the mean of $a_{\text{dec}} - a_{\text{resp}}$ over the questions covered at both layers; it can differ from the difference of the two columns through rounding and, where coverage is below 1, through the questions left out. $^{*}$ marks an interval that excludes zero. \textit{vote} and \textit{single} are the accuracy of the majority answer and of one sample; AUROC is that of response-layer agreement as a predictor of a correct majority answer.
+\item $a$ is the agreement of Eq.~\ref{eq:pairwise_agreement} and \textit{cov.} the decoding-layer coverage. $\Delta$ is the mean of $a_{\text{dec}} - a_{\text{resp}}$ over the questions covered at both layers; it can differ from the difference of the two columns through rounding and, where coverage is below 1, through the questions left out. \textit{vote} and \textit{single} are the accuracy of the majority answer and of one sample; AUROC is that of response-layer agreement as a predictor of a correct majority answer. $^{*}$ marks a 95\% bootstrap interval that excludes zero ($\Delta$) or $0.5$ (AUROC); $^{\dagger}$ marks a majority-vote accuracy whose gain over a single sample has an interval with a lower bound above $0.00$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table*}

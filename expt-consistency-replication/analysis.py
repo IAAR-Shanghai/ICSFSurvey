@@ -232,10 +232,14 @@ for m in MODELS:
     for i, t in enumerate(TASKS):
         s = ST[(m, t)]
         star = "$^{*}$" if (s["ci"][0] > 0 or s["ci"][1] < 0) else ""
+        # star: the AUROC interval excludes 0.5; dagger: the interval for the gain of the majority vote over a single sample has a lower bound above 0 at two decimals
+        astar = "$^{*}$" if (s["auroc_ci"][0] > Fr(1, 2) or s["auroc_ci"][1] < Fr(1, 2)) else ""
+        dvs_ = s["vote_minus_single"]
+        dag = "$^{\\dagger}$" if (dvs_[1] > 0 and q(dvs_[1]) != "0.00") else ""
         rowsA.append("%s & %s & %s & %s & %s & %s & %s%s & $[%s, %s]$ & %s & %s & %s & %s \\\\" % (
             SHORT[m] if i == 0 else "", TNAME[t], q(s["chance"]), q(s["qcov_dec"]), q(s["a_dec"]), q(s["a_resp"]),
             qm(s["delta"]), star, qs(s["ci"][0]), qs(s["ci"][1]),
-            q(s["dec_vote"]), q(s["resp_single"]), q(s["resp_vote"]), q(s["auroc"])))
+            q(s["dec_vote"]), q(s["resp_single"]), q(s["resp_vote"]) + dag, q(s["auroc"]) + astar))
         cell = lambda k: "%s\\,[%s, %s]" % (q(s[k][0]), q(s[k][1]), q(s[k][2]))
         rowsB.append("%s & %s & %s & %s & %s & %s & %s & %s & %s & %s \\\\" % (
             SHORT[m] if i == 0 else "", TNAME[t], q(s["chance"]), q(s["gold_share"]),
@@ -263,7 +267,7 @@ tex = r"""\begin{table*}[t!]
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item $a$ is the agreement of Eq.~\ref{eq:pairwise_agreement} and \textit{cov.} the decoding-layer coverage. $\Delta$ is the mean of $a_{\text{dec}} - a_{\text{resp}}$ over the questions covered at both layers; it can differ from the difference of the two columns through rounding and, where coverage is below 1, through the questions left out. $^{*}$ marks an interval that excludes zero. \textit{vote} and \textit{single} are the accuracy of the majority answer and of one sample; AUROC is that of response-layer agreement as a predictor of a correct majority answer.
+\item $a$ is the agreement of Eq.~\ref{eq:pairwise_agreement} and \textit{cov.} the decoding-layer coverage. $\Delta$ is the mean of $a_{\text{dec}} - a_{\text{resp}}$ over the questions covered at both layers; it can differ from the difference of the two columns through rounding and, where coverage is below 1, through the questions left out. \textit{vote} and \textit{single} are the accuracy of the majority answer and of one sample; AUROC is that of response-layer agreement as a predictor of a correct majority answer. $^{*}$ marks a 95\% bootstrap interval that excludes zero ($\Delta$) or $0.5$ (AUROC); $^{\dagger}$ marks a majority-vote accuracy whose gain over a single sample has an interval with a lower bound above $0.00$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table*}
@@ -322,6 +326,10 @@ P("T4  AUROC range %s; above 0.5 in %d/12; bootstrap lower bound above 0.5 in %d
     rng([s["auroc"] for s in allst]), sum(1 for s in allst if s["auroc"] > half), sum(1 for s in allst if s["auroc_ci"][0] > half)))
 for t in TASKS:
     P("    %-9s AUROC %s; lower bound above 0.5 in %d/4" % (TNAME[t], rng([ST[(m, t)]["auroc"] for m in MODELS]), sum(1 for m in MODELS if ST[(m, t)]["auroc_ci"][0] > half)))
+P("    marks in Table A.1: AUROC stars %d; majority-vote daggers %d (%s)" % (
+    sum(1 for s in allst if s["auroc_ci"][0] > half or s["auroc_ci"][1] < half),
+    sum(1 for s in allst if s["vote_minus_single"][1] > 0 and q(s["vote_minus_single"][1]) != "0.00"),
+    ", ".join("%s lower bound %s" % (nm(k), qs(ST[k]["vote_minus_single"][1])) for k in KEYS if ST[k]["vote_minus_single"][1] > 0 and q(ST[k]["vote_minus_single"][1]) != "0.00")))
 P("    settings whose interval includes 0.5: " + ", ".join("%s [%s, %s]" % (nm(k), q(ST[k]["auroc_ci"][0]), q(ST[k]["auroc_ci"][1])) for k in KEYS if not ST[k]["auroc_ci"][0] > half))
 P("    settings with fewer than 40 questions in the AUROC: " + ", ".join("%s %d" % (nm(k), ST[k]["auroc_n"]) for k in KEYS if ST[k]["auroc_n"] < 40))
 P("T5  vote minus single at the response layer, per setting, with [interval]; guess = accuracy of the constant guess")

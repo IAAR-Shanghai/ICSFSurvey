@@ -15,6 +15,7 @@ T4  AUROC range 0.61–0.92; above 0.5 in 12/12; bootstrap lower bound above 0.5
     Counting  AUROC 0.64–0.83; lower bound above 0.5 in 3/4
     GSM8K     AUROC 0.88–0.92; lower bound above 0.5 in 4/4
     MMLU-Math AUROC 0.61–0.73; lower bound above 0.5 in 2/4
+    marks in Table A.1: AUROC stars 9; majority-vote daggers 3 (Qwen2.5-1.5B/GSM8K lower bound +0.05, Qwen3-4B/Counting lower bound +0.05, Mistral-7B/GSM8K lower bound +0.07)
     settings whose interval includes 0.5: Qwen2.5-1.5B/Counting [0.41, 0.84], Qwen3-4B/MMLU-Math [0.41, 0.81], Mistral-7B/MMLU-Math [0.43, 0.78]
     settings with fewer than 40 questions in the AUROC: Mistral-7B/MMLU-Math 38
 T5  vote minus single at the response layer, per setting, with [interval]; guess = accuracy of the constant guess
